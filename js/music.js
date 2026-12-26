@@ -3,26 +3,27 @@ const tracks = (typeof musicFiles === "undefined" ? [] : musicFiles)
     .map(name => musicFolder + name);
 
 const audio = new Audio();
-audio.volume = 0.3;
 
 function loadSaved() {
     try {
-        return JSON.parse(localStorage.getItem("music") || "{}");
+        return JSON.parse(localStorage.getItem("music") || "{}") || {};
     } catch (e) {
         return {};
     }
 }
 
-function save() {
-    try {
-        localStorage.setItem("music", JSON.stringify({ muted }));
-    } catch (e) {}
-}
-
 const saved = loadSaved();
+let volume = typeof saved.volume === "number" ? saved.volume : 0.3;
+let previous = saved.previous > 0 ? saved.previous : 0.3;
 let muted = saved.muted === true;
 let current = -1;
 let failures = 0;
+
+function save() {
+    try {
+        localStorage.setItem("music", JSON.stringify({ muted, volume, previous }));
+    } catch (e) {}
+}
 
 function pickTrack() {
     if (tracks.length === 0) {
@@ -42,6 +43,76 @@ function play() {
     }
 }
 
+const control = document.createElement("div");
+control.className = "music-control";
+
+const toggle = document.createElement("button");
+toggle.type = "button";
+toggle.className = "music-icon";
+toggle.setAttribute("aria-label", "Mute or unmute music");
+
+const icon = document.createElement("img");
+icon.alt = "";
+toggle.appendChild(icon);
+
+const slider = document.createElement("input");
+slider.type = "range";
+slider.min = "0";
+slider.max = "100";
+slider.className = "music-slider";
+slider.setAttribute("aria-label", "Music volume");
+
+control.append(toggle, slider);
+document.body.appendChild(control);
+
+function update() {
+    const level = muted ? 0 : volume;
+    audio.volume = level;
+    slider.value = Math.round(level * 100);
+    let image = "volume_high";
+    if (level === 0) {
+        image = "volume_off";
+    } else if (level <= 0.33) {
+        image = "volume_low";
+    } else if (level <= 0.66) {
+        image = "volume_mid";
+    }
+    icon.src = "assets/images/" + image + ".png";
+}
+
+toggle.addEventListener("click", () => {
+    if (muted || volume === 0) {
+        muted = false;
+        volume = previous;
+        play();
+    } else {
+        previous = volume;
+        muted = true;
+        audio.pause();
+    }
+    update();
+    save();
+});
+
+slider.addEventListener("input", () => {
+    volume = slider.value / 100;
+    muted = volume === 0;
+    update();
+    if (muted) {
+        audio.pause();
+    } else if (audio.paused) {
+        play();
+    }
+    save();
+});
+
+slider.addEventListener("change", () => {
+    if (volume > 0) {
+        previous = volume;
+        save();
+    }
+});
+
 audio.addEventListener("playing", () => {
     failures = 0;
 });
@@ -60,41 +131,6 @@ audio.addEventListener("error", () => {
     }
 });
 
-const button = document.createElement("button");
-button.className = "music-btn";
-
-const icon = document.createElement("img");
-icon.alt = "Music";
-button.appendChild(icon);
-document.body.appendChild(button);
-
-function updateIcon() {
-    icon.src = muted
-        ? "assets/images/music_off.png"
-        : "assets/images/music_on.png";
-}
-
-function tryPlay() {
-    if (muted || tracks.length === 0) {
-        return;
-    }
-    audio.play().catch(() => {
-        document.addEventListener("pointerdown", play, { once: true });
-        document.addEventListener("keydown", play, { once: true });
-    });
-}
-
-button.addEventListener("click", () => {
-    muted = !muted;
-    updateIcon();
-    if (muted) {
-        audio.pause();
-    } else {
-        play();
-    }
-    save();
-});
-
 if (!document.querySelector('a[href="credits.html"]')) {
     const footer = document.createElement("p");
     footer.className = "info";
@@ -103,5 +139,11 @@ if (!document.querySelector('a[href="credits.html"]')) {
 }
 
 pickTrack();
-updateIcon();
-tryPlay();
+update();
+
+if (!muted && tracks.length > 0) {
+    audio.play().catch(() => {
+        document.addEventListener("pointerdown", play, { once: true });
+        document.addEventListener("keydown", play, { once: true });
+    });
+}

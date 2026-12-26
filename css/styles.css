@@ -452,31 +452,68 @@ h1, .title {
 .lb-close:hover {
     background: #b5301c;
 }
-
-.music-btn {
+.music-control {
     position: fixed;
     left: 15px;
     bottom: 15px;
     z-index: 10000;
-    width: 46px;
-    height: 46px;
-    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
     background: linear-gradient(180deg, #945F3D, #613D23);
     border: 3px solid #30190b;
     border-radius: 8px;
+}
+
+.music-icon {
+    padding: 0;
+    background: none;
+    border: none;
     cursor: pointer;
 }
 
-.music-btn:hover {
-    filter: brightness(1.2);
-}
-
-.music-btn img {
+.music-icon img {
     display: block;
     width: 24px;
     height: 24px;
-    margin: 0 auto;
     image-rendering: pixelated;
+}
+
+.music-slider {
+    appearance: none;
+    width: 90px;
+    height: 16px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.music-slider::-webkit-slider-runnable-track {
+    height: 1px;
+    background: #FFEBCD;
+}
+
+.music-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 4px;
+    height: 16px;
+    margin-top: -7.5px;
+    background: #FFEBCD;
+    border-radius: 0;
+}
+
+.music-slider::-moz-range-track {
+    height: 1px;
+    background: #FFEBCD;
+}
+
+.music-slider::-moz-range-thumb {
+    width: 4px;
+    height: 16px;
+    background: #FFEBCD;
+    border: none;
+    border-radius: 0;
 }
 
 .Title {
