@@ -9,6 +9,8 @@ const newPostForm = document.getElementById("new-post-form");
 const postErrorEl = document.getElementById("post-error");
 const cancelNewBtn = document.getElementById("cancel-new-post");
 
+const DEFAULT_HEAD = "https://minotar.net/avatar/296d434fe7814d449b66469eab9d9bfe/80";
+
 let currentUser = null;
 let currentRole = "member";
 let currentMuted = false;
@@ -37,11 +39,21 @@ async function fetchAuthors(authorIds) {
 function authorDisplay(authorMap, userId) {
     const p = authorMap[userId];
     const verified = Boolean(p?.minecraft_verified_at && p?.minecraft_uuid);
+    const name = p?.minecraft_username || "Unknown";
+
+    // Verified → UUID. Unverified → username. No name → default fallback.
+    let head;
+    if (verified) {
+        head = `https://minotar.net/avatar/${encodeURIComponent(p.minecraft_uuid)}/40`;
+    } else if (p?.minecraft_username) {
+        head = `https://minotar.net/avatar/${encodeURIComponent(p.minecraft_username)}/40`;
+    } else {
+        head = DEFAULT_HEAD;
+    }
+
     return {
-        name: p?.minecraft_username || "Unknown",
-        head: verified
-            ? `https://minotar.net/avatar/${encodeURIComponent(p.minecraft_uuid)}/40`
-            : "assets/images/default-head.png",
+        name,
+        head,
         role: p?.role || "member",
     };
 }

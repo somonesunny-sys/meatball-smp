@@ -7,6 +7,8 @@ const usernameEl = document.getElementById("player-username");
 const joinedEl = document.getElementById("player-joined");
 const messageEl = document.getElementById("player-message");
 
+const DEFAULT_HEAD = "https://minotar.net/avatar/296d434fe7814d449b66469eab9d9bfe/80";
+
 let targetUserId = null;
 let currentUser = null;
 let currentRole = "member";
@@ -29,7 +31,7 @@ function showNotFound(text) {
     usernameEl.textContent = "—";
     joinedEl.textContent = "—";
     badgeEl.textContent = "";
-    headEl.src = "assets/images/default-head.png";
+    headEl.src = DEFAULT_HEAD;
     messageEl.textContent = text;
 }
 
@@ -52,22 +54,27 @@ async function loadCurrentUser() {
 async function loadPlayer() {
     const params = new URLSearchParams(window.location.search);
     const uuid = params.get("uuid");
+    const user = params.get("user");
 
-    if (!uuid) {
+    if (!uuid && !user) {
         showNotFound("No player was specified. Open this page from the Players list.");
         return;
     }
 
     messageEl.textContent = "Loading player...";
 
-    const cleanUuid = uuid.replace(/-/g, "").trim();
-
-    const { data, error } = await supabase
+    let query = supabase
         .from("profiles")
-        .select("user_id, minecraft_username, minecraft_uuid, minecraft_verified_at, created_at")
-        .or(`minecraft_uuid.eq.${cleanUuid},minecraft_uuid.eq.${formatUuid(cleanUuid)}`)
-        .not("minecraft_verified_at", "is", null)
-        .maybeSingle();
+        .select("user_id, minecraft_username, minecraft_uuid, minecraft_verified_at, created_at, role");
+
+    if (uuid) {
+        const cleanUuid = uuid.replace(/-/g, "").trim();
+        query = query.or(`minecraft_uuid.eq.${cleanUuid},minecraft_uuid.eq.${formatUuid(cleanUuid)}`);
+    } else {
+        query = query.eq("user_id", user);
+    }
+
+    const { data, error } = await query.maybeSingle();
 
     if (error) {
         console.error("Failed to load player:", error);
@@ -76,19 +83,32 @@ async function loadPlayer() {
     }
 
     if (!data) {
-        showNotFound("This player isn't in the list. They may not have verified their account.");
+        showNotFound("This player isn't in the list.");
         return;
     }
 
     targetUserId = data.user_id;
 
-    nameEl.textContent = data.minecraft_username;
-    usernameEl.textContent = data.minecraft_username;
-    badgeEl.textContent = "✔ Verified";
-    badgeEl.classList.add("verified");
+    const isVerified = Boolean(data.minecraft_verified_at && data.minecraft_uuid);
 
-    headEl.alt = data.minecraft_username;
-    headEl.src = `https://minotar.net/avatar/${encodeURIComponent(formatUuid(data.minecraft_uuid))}/80`;
+    nameEl.textContent = data.minecraft_username || "Unknown";
+    usernameEl.textContent = data.minecraft_username || "Unknown";
+
+    if (isVerified) {
+        badgeEl.textContent = "✔ Verified";
+        badgeEl.classList.add("verified");
+    } else {
+        badgeEl.textContent = "Unverified";
+    }
+
+    headEl.alt = data.minecraft_username || "Unknown";
+    if (isVerified) {
+        headEl.src = `https://minotar.net/avatar/${encodeURIComponent(formatUuid(data.minecraft_uuid))}/80`;
+    } else if (data.minecraft_username) {
+        headEl.src = `https://minotar.net/avatar/${encodeURIComponent(data.minecraft_username)}/80`;
+    } else {
+        headEl.src = DEFAULT_HEAD;
+    }
 
     if (data.created_at) {
         const d = new Date(data.created_at);
@@ -107,11 +127,9 @@ async function loadPlayer() {
     if (isAdmin()) buildAdminControls();
 }
 
-// ---------- MUTE / BAN STATUS (visible to everyone) ----------
 async function showModerationStatus() {
     if (!targetUserId) return;
 
-    // Active mute?
     const { data: mutes } = await supabase
         .from("user_moderation")
         .select("reason, expires_at, created_at")
@@ -129,7 +147,6 @@ async function showModerationStatus() {
         }
     }
 
-    // Active ban?
     const { data: bans } = await supabase
         .from("user_bans")
         .select("reason, banned_at")
@@ -139,7 +156,6 @@ async function showModerationStatus() {
 
     const activeBan = bans && bans.length > 0 ? bans[0] : null;
 
-    // Render into a container under the info grid
     let statusBox = document.getElementById("moderation-status");
     if (!statusBox) {
         const content = document.querySelector(".profile-content");
@@ -168,7 +184,6 @@ async function showModerationStatus() {
     }
 }
 
-// ---------- ADMIN BAN / UNBAN CONTROLS ----------
 function buildAdminControls() {
     if (!targetUserId || !isAdmin()) return;
 

@@ -4,6 +4,8 @@ const listEl = document.getElementById("player-list");
 const searchEl = document.getElementById("search-input");
 const messageEl = document.getElementById("players-message");
 
+const DEFAULT_HEAD = "https://minotar.net/avatar/296d434fe7814d449b66469eab9d9bfe/80";
+
 let allPlayers = [];
 
 function formatUuid(uuid) {
@@ -19,6 +21,16 @@ function formatUuid(uuid) {
     );
 }
 
+function headFor(p) {
+    if (p.minecraft_verified_at && p.minecraft_uuid) {
+        return `https://minotar.net/avatar/${encodeURIComponent(formatUuid(p.minecraft_uuid))}/80`;
+    }
+    if (p.minecraft_username) {
+        return `https://minotar.net/avatar/${encodeURIComponent(p.minecraft_username)}/80`;
+    }
+    return DEFAULT_HEAD;
+}
+
 function createPlayerCard(player) {
     const card = document.createElement("div");
     card.className = "player";
@@ -28,14 +40,14 @@ function createPlayerCard(player) {
 
     const img = document.createElement("img");
     img.className = "head";
-    img.alt = player.minecraft_username;
-    img.src = `https://minotar.net/avatar/${encodeURIComponent(formatUuid(player.minecraft_uuid))}/80`;
+    img.alt = player.minecraft_username || "Unknown";
+    img.src = headFor(player);
     img.width = 80;
     img.height = 80;
     img.loading = "lazy";
     img.onerror = () => {
         img.onerror = null;
-        img.src = "assets/images/default-head.png";
+        img.src = DEFAULT_HEAD;
     };
 
     const userWrap = document.createElement("div");
@@ -43,16 +55,32 @@ function createPlayerCard(player) {
 
     const user = document.createElement("p");
     user.className = "user";
-    user.textContent = player.minecraft_username;
-
-    const viewLink = document.createElement("a");
-    viewLink.className = "view-button";
-    viewLink.href = `player.html?uuid=${encodeURIComponent(player.minecraft_uuid)}`;
-    viewLink.textContent = "View Profile";
+    user.textContent = player.minecraft_username || "Unknown";
 
     userWrap.appendChild(user);
     picture.appendChild(img);
     picture.appendChild(userWrap);
+
+    // Verified badge or not
+    const badge = document.createElement("span");
+    if (player.minecraft_verified_at && player.minecraft_uuid) {
+        badge.className = "player-badge verified";
+        badge.textContent = "✔ Verified";
+    } else {
+        badge.className = "player-badge not-verified";
+        badge.textContent = "Unverified";
+    }
+    userWrap.appendChild(badge);
+
+    const viewLink = document.createElement("a");
+    viewLink.className = "view-button";
+    // Link to profile page using UUID if verified, otherwise user_id
+    const param = player.minecraft_verified_at && player.minecraft_uuid
+        ? `uuid=${encodeURIComponent(player.minecraft_uuid)}`
+        : `user=${encodeURIComponent(player.user_id)}`;
+    viewLink.href = `player.html?${param}`;
+    viewLink.textContent = "View Profile";
+
     card.appendChild(picture);
     card.appendChild(viewLink);
 
@@ -79,8 +107,7 @@ async function loadPlayers() {
 
     const { data, error } = await supabase
         .from("profiles")
-        .select("minecraft_username, minecraft_uuid, created_at")
-        .not("minecraft_verified_at", "is", null)
+        .select("user_id, minecraft_username, minecraft_uuid, minecraft_verified_at, created_at")
         .order("minecraft_username", { ascending: true });
 
     if (error) {
@@ -92,7 +119,7 @@ async function loadPlayers() {
     allPlayers = data || [];
 
     if (allPlayers.length === 0) {
-        messageEl.textContent = "No verified players yet.";
+        messageEl.textContent = "No players yet.";
         return;
     }
 
@@ -106,7 +133,7 @@ searchEl.addEventListener("input", () => {
         return;
     }
     const filtered = allPlayers.filter((p) =>
-        p.minecraft_username.toLowerCase().includes(query)
+        (p.minecraft_username || "").toLowerCase().includes(query)
     );
     render(filtered);
 });

@@ -590,26 +590,59 @@ input {
 }
 
 .player {
-    flex: 1;
-    justify-content: center;
-    flex-direction: column;
-    width: 230px;
     display: flex;
+    flex-direction: row;          /* side by side: head | info | view-button */
     align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
+    gap: 12px;
+    flex: 1 1 260px;              /* grow, shrink, base 260px */
+    min-width: 240px;
+    padding: 12px 14px;
     background: linear-gradient(0deg, #FEFEFD, #F0E6D4);
     border: 2px solid #c4c4c4;
     border-radius: 10px;
 }
 
+.player-picture {
+    display: flex;
+    flex-direction: row;          /* head next to name (not stacked) */
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
 .player-picture img {
-    padding: 5px;
-    height: 80px;
-    width: 80px;
+    flex-shrink: 0;
+    padding: 3px;
+    height: 64px;
+    width: 64px;
     display: block;
-    margin: 0 auto;
-    border-radius: 15px;
+    border-radius: 10px;
+    image-rendering: pixelated;
+}
+
+.player-user {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.player .user {
+    font-size: 16px;
+    padding: 0;
+    margin: 0;
+}
+
+.Player-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.view-button {
+    flex-shrink: 0;
 }
 
 .user {
@@ -675,6 +708,28 @@ input:not(.music-slider):focus {
     background: linear-gradient(0deg, #C9660B, #F6A639);
     border-color: #9a4d08;
 }
+
+.player-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 10px;
+    border-radius: 4px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+    white-space: nowrap;
+    align-self: flex-start;
+}
+
+.player-badge.verified {
+    color: #fff;
+    background: linear-gradient(180deg, #2fa070, #1a6b48);
+}
+
+.player-badge.not-verified {
+    color: #fff;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+}
+
 
 
 /* =========================

@@ -8,6 +8,8 @@ const replyBody = document.getElementById("reply-body");
 const replyError = document.getElementById("reply-error");
 const postMessage = document.getElementById("post-message");
 
+const DEFAULT_HEAD = "https://minotar.net/avatar/296d434fe7814d449b66469eab9d9bfe/80";
+
 const params = new URLSearchParams(window.location.search);
 const postId = params.get("id");
 
@@ -47,11 +49,21 @@ async function fetchAuthors(authorIds) {
 function authorDisplay(authorMap, userId) {
     const p = authorMap[userId];
     const verified = Boolean(p?.minecraft_verified_at && p?.minecraft_uuid);
+    const name = p?.minecraft_username || "Unknown";
+
+    // Verified → UUID. Unverified → username. No name → default fallback.
+    let head;
+    if (verified) {
+        head = `https://minotar.net/avatar/${encodeURIComponent(p.minecraft_uuid)}/40`;
+    } else if (p?.minecraft_username) {
+        head = `https://minotar.net/avatar/${encodeURIComponent(p.minecraft_username)}/40`;
+    } else {
+        head = DEFAULT_HEAD;
+    }
+
     return {
-        name: p?.minecraft_username || "Unknown",
-        head: verified
-            ? `https://minotar.net/avatar/${encodeURIComponent(p.minecraft_uuid)}/40`
-            : "assets/images/default-head.png",
+        name,
+        head,
         role: p?.role || "member",
     };
 }
@@ -166,7 +178,6 @@ async function loadPost() {
     card.appendChild(body);
     postContainer.appendChild(card);
 
-    // Refresh mod panel if open
     refreshModPanel();
 }
 
@@ -441,7 +452,6 @@ async function setupReplyForm() {
 function buildModToggle() {
     if (!isMod()) return;
 
-    // Toggle button in bottom-right corner
     modToggle = document.createElement("button");
     modToggle.type = "button";
     modToggle.className = "mod-toggle";
