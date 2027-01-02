@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Meatball SMP</title>
+<style>
+    
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+    <a class="Icon" href="index.html"><img src="./assets/images/icon.png" alt="Home"></a>
+    <h1>MEATBALL SMP</h1>
+
+</div>
+
+
+<ul class="navbar">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="players.html">Players</a></li>
+    <li><a href="rules.html">Rules</a></li>
+    <li><a href="forum.html">Forums</a></li>
+    <li><a href="vote.html">Polls</a></li>
+    <li class="discord-Button"><a href="https://discord.gg/MvwAjgTNAV">Join Discord</a></li>
+    <li class="Menu-Item">
+        <button class="Menu-Button">
+            <img src="assets/images/Menu_Icon.png" alt="Menu">
+        </button>
+    </li>
+</ul>
+
+<h1 style="text-align:center; margin: 15px 0 50px; font-size: 45px;">
+Login
+</h1>
+<div class="main_frame">
+    <main class="auth-container">
+        
+
+        <form id="login-form">
+            <label for="email">Email</label>
+            <br>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+            <br>
+            <label for="password">Password</label>
+            <br>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+            <br>
+            <button class="submit" type="submit">Login</button>
+        </form>
+
+        <p id="status"></p>
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Register</a>
+        </p>
+    </main>
+</div>
+
+<script type="module" src="js/header.js"></script>
+<script type="module" src="js/login.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/music.js"></script>
+<script src="js/snow.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+@media screen and (max-width: 600px) {
+
+    /* Mobile navigation */
+    nav {
+        display: none;
+    }
+
+    /* Main content */
+    .main_frame {
+        width: 100%;
+        margin: 0;
+    }
+
+}

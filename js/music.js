@@ -134,7 +134,7 @@ audio.addEventListener("error", () => {
 if (!document.querySelector('a[href="credits.html"]')) {
     const footer = document.createElement("p");
     footer.className = "info";
-    footer.innerHTML = '• 2026 Meatball SMP • Not affiliated with Mojang AB - Music by Kevin MacLeod • <a href="credits.html">Music credits</a>';
+    footer.innerHTML = '• 2026 Meatball SMP • Not affiliated with Mojang AB • Music by Kevin MacLeod • <a href="credits.html">Music credits</a> •';
     document.body.appendChild(footer);
 }
 

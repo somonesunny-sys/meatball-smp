@@ -1,3 +1,7 @@
+/* =========================
+   1. FONTS
+========================= */
+
 @font-face {
     font-family: "Minecraft";
     src: url("../assets/fonts/Minecraft-Regular.ttf") format("truetype");
@@ -17,6 +21,11 @@
     font-family: "Minecraft-Ten";
     src: url("../assets/fonts/Minecraft-ten.ttf") format("truetype");
 }
+
+
+/* =========================
+   2. BASE
+========================= */
 
 body {
     margin: 0;
@@ -48,6 +57,16 @@ h1, .title {
          5px    8px   0 #202020;
 }
 
+input {
+    margin: 0;
+    font-family: "Minecraft", sans-serif;
+}
+
+
+/* =========================
+   3. HEADER & NAVIGATION
+========================= */
+
 .title-bar {
     display: flex;
     align-items: center;
@@ -73,8 +92,8 @@ h1, .title {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 20px 20px 20px auto;
-    padding: 8px 12px;
+    margin: 0 20px 0 auto;
+    padding: 6px 12px;
     white-space: nowrap;
     font-size: 12px;
     color: #e9d3b5;
@@ -98,11 +117,11 @@ h1, .title {
 
 .dot {
     display: inline-block;
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background: radial-gradient(#9f9, #2a2);
-    box-shadow: 0 0 4px #3f3;
+    background: #888;
+    flex-shrink: 0;
 }
 
 .navbar {
@@ -184,6 +203,11 @@ h1, .title {
     height: 20px;
 }
 
+
+/* =========================
+   4. PAGE LAYOUT
+========================= */
+
 .main_frame {
     max-width: 1200px;
     margin: 10px auto;
@@ -198,9 +222,51 @@ h1, .title {
 .info {
     text-align: center;
     font-family: "Minecraft-Bold-Italic", sans-serif;
-    font-size: 10px;
+    font-size: 12px;
     color: #fff;
 }
+
+.layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 10px;
+}
+
+.layout .main,
+.layout .status,
+.layout .news,
+.layout .tooltip,
+.layout .screenshots,
+.layout .rule {
+    min-width: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+    border: 2px solid #30190b;
+    border-radius: 10px;
+    color: #fff;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.layout .main,
+.layout .news,
+.layout .screenshots,
+.layout .rule {
+    flex: 1;
+}
+
+.layout .tooltip {
+    flex: 0.5;
+}
+
+.layout .status {
+    flex: 0 0 300px;
+}
+
+
+/* =========================
+   5. HOME PAGE
+========================= */
 
 .image-wrap {
     position: relative;
@@ -216,15 +282,9 @@ h1, .title {
     filter: brightness(0.6);
 }
 
-.shot,
-.shots img,
-.lightbox img {
-    image-rendering: auto;
-}
-
 .title {
     position: absolute;
-    top: 12%;
+    top: 6%;
     left: 50%;
     transform: translate(-50%, 50%);
     font-size: 60px;
@@ -232,7 +292,6 @@ h1, .title {
 
 .description {
     position: absolute;
-    top: 40%;
     left: 50%;
     transform: translate(-50%, 50%);
     font-size: 20px;
@@ -244,7 +303,8 @@ h1, .title {
         -2px  2px 0 #fff;
 }
 
-.join, .rules {
+.join,
+.rules {
     position: absolute;
     bottom: 80px;
     transform: translateX(-50%);
@@ -273,40 +333,20 @@ h1, .title {
     background: radial-gradient(ellipse at center, #4a4a4a 0%, #717171 55%, #ACACAC 100%);
 }
 
-.layout {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    padding: 10px;
+.shots img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid #FFEBCD;
+    border-radius: 6px;
+    cursor: zoom-in;
 }
 
-.layout .main,
-.layout .status,
-.layout .news,
-.layout .tooltip,
-.layout .screenshots {
-    min-width: 0;
-    overflow: hidden;
-    background: linear-gradient(180deg, #945F3D, #613D23);
-    border: 2px solid #30190b;
-    border-radius: 10px;
-    color: #fff;
-    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
-}
 
-.layout .main,
-.layout .news,
-.layout .screenshots {
-    flex: 1;
-}
-
-.layout .tooltip {
-    flex: 0.5;
-}
-
-.layout .status {
-    flex: 0 0 300px;
-}
+/* =========================
+   6. CONTENT & PANELS
+========================= */
 
 .frame-title {
     padding: 5px 10px;
@@ -370,21 +410,32 @@ h1, .title {
     padding: 3px 0;
 }
 
+.Title {
+    color: #5E3B22;
+}
+
+.tip {
+    margin: 0;
+    font-size: 12px;
+    color: #7A6650;
+}
+
+
+/* =========================
+   7. SCREENSHOTS & LIGHTBOX
+========================= */
+
+.shot,
+.shots img,
+.lightbox img {
+    image-rendering: auto;
+}
+
 .shots {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     padding: 5px 0;
-}
-
-.shots img {
-    display: block;
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    border: 3px solid #FFEBCD;
-    border-radius: 6px;
-    cursor: zoom-in;
 }
 
 .lightbox {
@@ -452,6 +503,12 @@ h1, .title {
 .lb-close:hover {
     background: #b5301c;
 }
+
+
+/* =========================
+   8. MUSIC PLAYER
+========================= */
+
 .music-control {
     position: fixed;
     left: 15px;
@@ -509,22 +566,17 @@ h1, .title {
 }
 
 .music-slider::-moz-range-thumb {
-    width: 4px;
-    height: 16px;
+    width: 5px;
+    height: 15px;
     background: #FFEBCD;
     border: none;
     border-radius: 0;
 }
 
-.Title {
-    color: #5E3B22;
-}
 
-.tip {
-    margin: 0;
-    font-size: 12px;
-    color: #7A6650;
-}
+/* =========================
+   9. PLAYER LIST & SEARCH
+========================= */
 
 .searchbar-frame {
     flex: 1;
@@ -541,7 +593,7 @@ h1, .title {
     flex: 1;
     justify-content: center;
     flex-direction: column;
-    width: 300px;
+    width: 230px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -552,16 +604,35 @@ h1, .title {
 }
 
 .player-picture img {
+    padding: 5px;
+    height: 80px;
+    width: 80px;
     display: block;
     margin: 0 auto;
+    border-radius: 15px;
 }
 
 .user {
+    padding: 0 0 10px;
+    margin: 0;
     font-family: "Minecraft-Bold", sans-serif;
+    font-size:20;
     color: #A2410F;
 }
 
-.search-input {
+.view-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+    text-decoration: none;
+    color: #fff;
+    border: 3px solid #30190b;
+    border-radius: 8px;
+}
+
+input:not(.music-slider) {
     flex: 1;
     min-width: 0;
     padding: 6px 8px;
@@ -574,7 +645,7 @@ h1, .title {
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
-.search-input:focus {
+input:not(.music-slider):focus {
     outline: none;
     border-color: #C9660B;
 }
@@ -603,4 +674,703 @@ h1, .title {
     color: #fff;
     background: linear-gradient(0deg, #C9660B, #F6A639);
     border-color: #9a4d08;
+}
+
+
+/* =========================
+   10. LOGIN & REGISTER
+========================= */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.submit {
+    padding: 6px 14px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 13px;
+    color: #fff;
+    background: linear-gradient(0deg, #C9660B, #F6A639);
+    border: 2px solid #9a4d08;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.submit:hover {
+    filter: brightness(1.05);
+}
+
+
+/* =========================
+   11. PROFILE
+========================= */
+
+.profile-container {
+    width: 100%;
+    margin: 0;
+    color: #20160E;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+    padding: 10px 20px 20px;
+    border-bottom: 2px solid #c4b69c;
+}
+
+.profile-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 130px;
+}
+
+.profile-player img {
+    display: block;
+    width: 80px;
+    height: 80px;
+    image-rendering: pixelated;
+    border: 3px solid #30190b;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.profile-player h2 {
+    margin-top: 8px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 18px;
+    color: #A2410F;
+}
+
+.profile-subtitle {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #7A6650;
+}
+
+.profile-content {
+    padding: 20px 10px 10px;
+}
+
+.profile-content h2 {
+    margin-bottom: 15px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 20px;
+    color: #5E3B22;
+}
+
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.profile-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px;
+    background: linear-gradient(0deg, #FEFEFD, #F0E6D4);
+    border: 2px solid #c4c4c4;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.profile-label {
+    font-size: 12px;
+    color: #7A6650;
+}
+
+.not-verified {
+    color: #A2410F;
+    font-family: "Minecraft-Bold", sans-serif;
+}
+
+.profile-actions {
+    margin-top: 18px;
+}
+
+/* Same brown style as Players page */
+.profile-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-family: "Minecraft", sans-serif;
+    font-size: 14px;
+    color: #fff;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+    border: 3px solid #30190b;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.profile-actions button:hover {
+    filter: brightness(1.2);
+}
+
+@media (max-width: 600px) {
+    .profile-info {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header {
+        padding: 15px 5px;
+    }
+
+    .profile-content {
+        padding: 15px 5px 5px;
+    }
+}
+
+
+/* =========================
+   12. MINECRAFT VERIFICATION
+========================= */
+
+.verification-panel {
+    margin-top: 20px;
+    padding: 15px;
+    background: linear-gradient(0deg, #FEFEFD, #F0E6D4);
+    border: 2px solid #c4c4c4;
+    border-radius: 8px;
+}
+
+.verification-panel h2 {
+    margin-bottom: 10px;
+    color: #5E3B22;
+}
+
+.verification-panel p {
+    font-size: 13px;
+}
+
+.verify-button {
+    padding: 8px 14px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 13px;
+    color: #fff;
+    background: linear-gradient(0deg, #C9660B, #F6A639);
+    border: 2px solid #9a4d08;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.verify-button:hover {
+    filter: brightness(1.1);
+}
+
+.verify-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.verification-code-box {
+    margin-top: 15px;
+    padding: 15px;
+    text-align: center;
+    background: #fff;
+    border: 2px solid #c4c4c4;
+    border-radius: 6px;
+}
+
+.verification-code {
+    margin: 12px 0;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 24px;
+    color: #A2410F;
+    overflow-wrap: anywhere;
+}
+
+.verification-expiry {
+    color: #7A6650;
+    font-size: 11px !important;
+}
+
+.verification-code-box code {
+    display: inline-block;
+    padding: 8px;
+    color: #fff;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+    border: 2px solid #30190b;
+    border-radius: 5px;
+}
+
+.verified {
+    color: #269B65;
+    font-family: "Minecraft-Bold", sans-serif;
+}
+
+/* =========================
+   13. HEADER AUTH & MENU
+========================= */
+
+#acct-user[hidden],
+#acct-auth[hidden] {
+    display: none !important;
+}
+
+#acct-auth,
+#acct-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#acct-user a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffd27a;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+#acct-user a:hover {
+    text-decoration: underline;
+}
+
+.acct-head {
+    display: block;
+    width: 24px;
+    height: 24px;
+    image-rendering: pixelated;
+    border: 2px solid rgba(0, 0, 0, 0.55);
+    border-radius: 4px;
+    background: #202020;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+}
+
+.Menu-Item {
+    position: relative;
+}
+
+.menu-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 9999;
+    min-width: 160px;
+    margin-top: 6px;
+    padding: 4px;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+    border: 2px solid #30190b;
+    border-radius: 6px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.menu-entry {
+    display: block;
+    padding: 8px 12px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 13px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.menu-entry:hover {
+    background: linear-gradient(0deg, #F6A639, #C9660B);
+    color: #fff;
+}
+
+.navbar {
+    overflow: visible;
+}
+
+/* =========================
+   14. FORUM
+========================= */
+
+.forum-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+}
+
+.forum-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.forum-post-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: linear-gradient(0deg, #FEFEFD, #F0E6D4);
+    border: 2px solid #c4c4c4;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #20160E;
+}
+
+.forum-post-card:hover {
+    filter: brightness(1.02);
+    border-color: #C9660B;
+}
+
+.forum-post-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.forum-post-title {
+    margin: 0 0 4px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 16px;
+    color: #A2410F;
+}
+
+.forum-post-title-big {
+    margin: 0 0 8px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 22px;
+    color: #A2410F;
+}
+
+.forum-post-meta {
+    margin: 0;
+    font-size: 11px;
+    color: #7A6650;
+}
+
+.forum-post-content {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: #20160E;
+    overflow-wrap: anywhere;
+}
+
+.forum-author-head {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #30190b;
+    border-radius: 4px;
+    background: #fff;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.forum-post-view {
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    background: linear-gradient(0deg, #FEFEFD, #F0E6D4);
+    border: 2px solid #c4c4c4;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.forum-replies-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.forum-reply {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #FEFEFD;
+    border: 2px solid #c4c4c4;
+    border-radius: 6px;
+}
+
+.forum-reply-content {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #20160E;
+    overflow-wrap: anywhere;
+}
+
+.forum-new-post {
+    margin: 15px 0;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+    border: 2px solid #30190b;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.forum-new-post form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.forum-new-post label {
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 13px;
+    color: #5E3B22;
+}
+
+.forum-new-post textarea {
+    padding: 8px;
+    font-family: "Minecraft", sans-serif;
+    font-size: 14px;
+    color: #20160E;
+    background: #fff;
+    border: 2px solid #c4c4c4;
+    border-radius: 3px;
+    resize: vertical;
+}
+
+.forum-form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* =========================
+   15. ROLES
+========================= */
+
+.role-icon {
+    display: inline-block;
+    width: 35px;
+    height:35px;
+    vertical-align: middle;
+    image-rendering: pixelated;
+    flex-shrink: 0;
+}
+
+.forum-title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   16. FORUM ACTIONS
+========================= */
+
+.forum-post-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.forum-post-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+.forum-post-actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.forum-action-edit,
+.forum-action-delete {
+    padding: 5px 10px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 11px;
+    color: #fff;
+    border: 2px solid #30190b;
+    border-radius: 4px;
+    cursor: pointer;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.forum-action-edit {
+    background: linear-gradient(180deg, #945F3D, #613D23);
+}
+
+.forum-action-edit:hover {
+    filter: brightness(1.2);
+}
+
+.forum-action-delete {
+    background: linear-gradient(180deg, #c9660b, #7a1f0f);
+}
+
+.forum-action-delete:hover {
+    filter: brightness(1.15);
+}
+
+.forum-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.forum-edit-form textarea {
+    padding: 8px;
+    font-family: "Minecraft", sans-serif;
+    font-size: 14px;
+    color: #20160E;
+    background: #fff;
+    border: 2px solid #c4c4c4;
+    border-radius: 3px;
+    resize: vertical;
+}
+
+/* ---------- Mod panel ---------- */
+
+.mod-panel {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    z-index: 9000;
+    width: 230px;
+    padding: 12px;
+    background: linear-gradient(180deg, #613D23, #30190b);
+    border: 2px solid #C9660B;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    color: #fff;
+}
+
+.mod-panel-title {
+    margin-bottom: 4px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 14px;
+    color: #F6A639;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.mod-panel-role {
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: #FFEBCD;
+}
+
+.mod-action {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    padding: 7px 10px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 12px;
+    color: #fff;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+    border: 2px solid #30190b;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: left;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.mod-action:hover {
+    filter: brightness(1.2);
+}
+
+#mod-delete-post,
+#mod-delete-replies {
+    background: linear-gradient(180deg, #c9660b, #7a1f0f);
+}
+
+/* =========================
+   17. MOD TOGGLE BUTTON
+========================= */
+
+.mod-toggle {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    z-index: 9001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: linear-gradient(180deg, #945F3D, #613D23);
+    border: 3px solid #30190b;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+}
+
+.mod-toggle:hover {
+    filter: brightness(1.2);
+}
+
+.mod-toggle-icon {
+    width: 28px;
+    height: 28px;
+    image-rendering: pixelated;
+    display: block;
+}
+
+/* Push the panel above the toggle button */
+.mod-panel {
+    position: fixed;
+    right: 15px;
+    bottom: 75px;
+    z-index: 9000;
+    width: 230px;
+    padding: 12px;
+    background: linear-gradient(180deg, #613D23, #30190b);
+    border: 2px solid #C9660B;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    color: #fff;
+}
+
+.mod-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.mod-panel-close {
+    padding: 0 6px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 14px;
+    line-height: 1;
+    color: #fff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.mod-panel-close:hover {
+    color: #F6A639;
+}
+
+.mod-panel-subtitle {
+    margin: 8px 0 6px;
+    font-family: "Minecraft-Bold", sans-serif;
+    font-size: 11px;
+    color: #FFEBCD;
+    text-transform: uppercase;
+}
+
+.mod-divider {
+    margin: 8px 0;
+    border: none;
+    border-top: 2px solid rgba(0, 0, 0, 0.4);
+}
+
+.mod-ban-btn {
+    background: linear-gradient(180deg, #c9660b, #7a1f0f);
 }

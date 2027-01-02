@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Supabase Test</title>
+</head>
+<body>
+
+  <h1>Supabase connection test</h1>
+  <p id="status">Connecting...</p>
+
+  <script type="module">
+    import { supabase } from "./js/supabase.js";
+
+    const { data, error } = await supabase.auth.getSession();
+
+    document.getElementById("status").textContent =
+      error ? "Error: " + error.message : "Connected!";
+  </script>
+
+</body>
+</html>

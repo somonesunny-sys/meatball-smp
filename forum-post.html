@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Post — Meatball SMP</title>
+</head>
+<body>
+
+<div class="title-bar">
+    <a class="Icon" href="index.html"><img src="./assets/images/icon.png" alt="Home"></a>
+    <h1>MEATBALL SMP</h1>
+</div>
+
+<ul class="navbar">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="players.html">Players</a></li>
+    <li><a href="rules.html">Rules</a></li>
+    <li><a href="forum.html">Forums</a></li>
+    <li><a href="vote.html">Polls</a></li>
+    <li class="discord-Button"><a href="https://discord.gg/MvwAjgTNAV">Join Discord</a></li>
+    <li class="Menu-Item">
+        <button class="Menu-Button">
+            <img src="assets/images/Menu_Icon.png" alt="Menu">
+        </button>
+    </li>
+</ul>
+
+<div class="main_frame">
+    <p><a class="view-button" href="forum.html">← Back to Forum</a></p>
+
+    <div id="post-container">
+        <p class="tip">Loading post...</p>
+    </div>
+
+    <div id="replies-container"></div>
+
+    <div id="reply-panel" class="forum-new-post" hidden>
+        <h3 class="frame-title">Reply</h3>
+        <div class="frame">
+            <form id="reply-form">
+                <textarea id="reply-body" rows="4" maxlength="5000" required></textarea>
+                <div class="forum-form-actions">
+                    <button type="submit" class="submit">Post Reply</button>
+                </div>
+                <p id="reply-error" class="tip"></p>
+            </form>
+        </div>
+    </div>
+
+    <p id="post-message" class="tip"></p>
+</div>
+
+<script type="module" src="js/forum-post.js"></script>
+<script type="module" src="js/header.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/music.js"></script>
+<script src="js/snow.js"></script>
+</body>
+</html>

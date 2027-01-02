@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/styles.css">
-<style>
-    
-</style>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Forum — Meatball SMP</title>
 </head>
 <body>
 
 <div class="title-bar">
     <a class="Icon" href="index.html"><img src="./assets/images/icon.png" alt="Home"></a>
     <h1>MEATBALL SMP</h1>
-
 </div>
 
-
 <ul class="navbar">
-    <li class="Button"><a href="index.html">Home</a></li>
-    <li class="Button"><a href="leaderboard.html">Leaderboard</a></li>
-    <li class="Button"><a href="players.html">Players</a></li>
-    <li class="Button"><a href="rules.html">Rules</a></li>
-    <li class="Button"><a href="forum.html">Forums</a></li>
-    <li class="Button"><a href="vote.html">Polls</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="players.html">Players</a></li>
+    <li><a href="rules.html">Rules</a></li>
+    <li><a href="forum.html">Forums</a></li>
+    <li><a href="vote.html">Polls</a></li>
+    <li class="discord-Button"><a href="https://discord.gg/MvwAjgTNAV">Join Discord</a></li>
     <li class="Menu-Item">
         <button class="Menu-Button">
             <img src="assets/images/Menu_Icon.png" alt="Menu">
@@ -29,6 +29,46 @@
     </li>
 </ul>
 
+<div class="main_frame">
+    <div class="top">
+        <h2 class="Title">Forum</h2>
+        <h4 class="tip">Talk about Meatball SMP with other players</h4>
+    </div>
+
+    <div class="layout">
+        <div class="forum-toolbar">
+            <button id="new-post-button" class="submit">+ New Post</button>
+            <span id="forum-count" class="tip"></span>
+        </div>
+    </div>
+
+    <p id="forum-message" class="tip"></p>
+
+    <div class="layout">
+        <div id="forum-list" class="forum-list"></div>
+    </div>
+
+    <!-- New post form (hidden until "New Post" is clicked) -->
+    <div id="new-post-panel" class="forum-new-post" hidden>
+        <h3 class="frame-title">Create a new post</h3>
+        <div class="frame">
+            <form id="new-post-form">
+                <label for="post-title">Title</label>
+                <input id="post-title" type="text" minlength="3" maxlength="120" required>
+                <label for="post-body">Post</label>
+                <textarea id="post-body" rows="8" maxlength="10000" required></textarea>
+                <div class="forum-form-actions">
+                    <button type="submit" class="submit">Post</button>
+                    <button type="button" id="cancel-new-post" class="view-button">Cancel</button>
+                </div>
+                <p id="post-error" class="tip"></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="js/forum.js"></script>
+<script type="module" src="js/header.js"></script>
 <script src="js/tracks.js"></script>
 <script src="js/music.js"></script>
 <script src="js/snow.js"></script>

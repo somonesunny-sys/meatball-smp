@@ -2,6 +2,8 @@
 <html>
 <head>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <title>Join Meatball SMP</title>
 <style>
     
 </style>
@@ -11,17 +13,17 @@
 <div class="title-bar">
     <a class="Icon" href="index.html"><img src="./assets/images/icon.png" alt="Home"></a>
     <h1>MEATBALL SMP</h1>
-
 </div>
 
 
 <ul class="navbar">
-    <li class="Button"><a href="index.html">Home</a></li>
-    <li class="Button"><a href="leaderboard.html">Leaderboard</a></li>
-    <li class="Button"><a href="players.html">Players</a></li>
-    <li class="Button"><a href="rules.html">Rules</a></li>
-    <li class="Button"><a href="forum.html">Forums</a></li>
-    <li class="Button"><a href="vote.html">Polls</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="players.html">Players</a></li>
+    <li><a href="rules.html">Rules</a></li>
+    <li><a href="forum.html">Forums</a></li>
+    <li><a href="vote.html">Polls</a></li>
+    <li class="discord-Button"><a href="https://discord.gg/MvwAjgTNAV">Join Discord</a></li>
     <li class="Menu-Item">
         <button class="Menu-Button">
             <img src="assets/images/Menu_Icon.png" alt="Menu">
@@ -29,6 +31,28 @@
     </li>
 </ul>
 
+<h1 class="title" style="top:9%;">Join the Server</h1>
+ <h3 class="description" style="top:22%;">-- Play on Meatball SMP --</h3>
+
+<div class="main_frame" style="margin-top: 9%;">
+    <div class="layout">
+        <div class="main">
+            <h3 class="frame-title">Welcome To Meatball SMP</h3>
+            <div class="frame">
+                <input id="ip" value="wap-bacterial.tun.ply.gg" readonly>
+
+                <button onclick="
+                document.getElementById('ip').select();
+                document.execCommand('copy');
+                this.innerText='Copied to Clipboard!';
+                setTimeout(() => this.innerText='Copy IP', 2000);
+                ">Copy IP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="js/header.js"></script>
 <script src="js/tracks.js"></script>
 <script src="js/music.js"></script>
 <script src="js/snow.js"></script>
