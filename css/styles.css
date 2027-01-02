@@ -32,7 +32,7 @@ body {
     font-family: "Minecraft", sans-serif;
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-        url("../assets/images/Ice.png");
+        url("../assets/images/Dirt.png");
     background-size: auto, 64px 64px;
     image-rendering: pixelated;
 }
@@ -72,7 +72,7 @@ input {
     align-items: center;
     gap: 14px;
     height: 64px;
-    background-image: url("../assets/images/Powder_Snow.png");
+    background-image: url("../assets/images/Gras.png");
     background-size: 64px 64px;
     image-rendering: pixelated;
 }
